@@ -1,0 +1,30 @@
+const mongoose=require("mongoose");
+const emiSchema=new mongoose.Schema({
+    loan:{
+        type:mongoose.Schema.Types.ObjectId,ref:"Loan",
+        required:true
+    },
+    installmentNumber:{
+        type:Number,
+        required:true
+    },
+    dueDate:{
+        type:Date,
+        required:true
+    },
+    emiAmount:{
+        type:Number,
+        required:true
+    },
+    paidAmount:{
+        type:Number,
+        default:0
+    },
+    status:{
+        type:String,enum:["Pending","Partial","Paid"],
+        default:"Pending"
+    },
+    paidDate:{type:Date}
+},{timestamps:true});
+emiSchema.index({loan:1,installmentNumber:1},{unique:true});
+module.exports=mongoose.model("LoanEMI",emiSchema);
